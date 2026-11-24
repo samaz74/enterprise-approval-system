@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="+TBL| TBL_USER + SEQ | 0.0.1 | PA" author="peyman Azish">
+        <createSequence sequenceName="SEQ_USER" startValue="1" incrementBy="1"/>
+        <createTable tableName="tbl_user">
+            <column name="id" type="NUMBER(19,0)" >
+                <constraints primaryKey="true" primaryKeyName="PK_USER" nullable="false"/>
+            </column>
+            <column name="email" type="varchar(100 CHAR)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="UK_USER_EMAIL" />
+            </column>
+            <column name="personnel_code" type="varchar(100 CHAR)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="UK_PERSONNEL_CODE"/>
+            </column>
+            <column name="password" type="varchar(100 CHAR)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="first_name" type="varchar(50 CHAR)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_name" type="varchar(50 CHAR)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="role" type="varchar (50 CHAR)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="enabled" type="NUMBER(1,0)" defaultValueNumeric="1">
+                <constraints nullable="false"/>
+            </column>
+         </createTable>
+    </changeSet>
+</databaseChangeLog>

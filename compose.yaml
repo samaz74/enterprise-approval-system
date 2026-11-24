@@ -1,0 +1,23 @@
+name: enterprise-approval
+
+services:
+  oracle-db:
+    image: ghcr.io/gvenzl/oracle-free:23.26.3-slim
+    container_name: enterprise-approval-oracle
+    ports:
+      - "127.0.0.1:1522:1521"
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:?Set ORACLE_PASSWORD in .env}
+      APP_USER: approval_app
+      APP_USER_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+    networks:
+      - approval-network
+
+volumes:
+  oracle-data:
+
+networks:
+  approval-network:
+    driver: bridge

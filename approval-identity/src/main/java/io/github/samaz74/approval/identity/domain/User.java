@@ -6,9 +6,9 @@ import jakarta.validation.constraints.Email;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
-
-import java.util.Objects;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.NumericBooleanConverter;
+import org.hibernate.type.SqlTypes;
 
 @Entity
 @Getter
@@ -34,6 +34,8 @@ public class User {
     @Enumerated(EnumType.STRING)
     private Role role;
     @Column(name= "enabled",nullable = false)
+    @Convert(converter = NumericBooleanConverter.class)
+    @JdbcTypeCode(SqlTypes.NUMERIC)
     private boolean enabled = true;
 
     public User(String email, String personnelCode, String password, String firstName, String lastName, Role role) {

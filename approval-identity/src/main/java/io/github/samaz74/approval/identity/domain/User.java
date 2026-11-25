@@ -24,7 +24,7 @@ public class User {
     private String email;
     @Column(name = "personnel_code", nullable = false, unique = true)
     private String personnelCode;
-    @Column(name = "password", nullable = false)
+    @Column(name = "\"password\"", nullable = false, length = 100)
     private String password;
     @Column(name = "first_name",nullable = false)
     private String firstName;

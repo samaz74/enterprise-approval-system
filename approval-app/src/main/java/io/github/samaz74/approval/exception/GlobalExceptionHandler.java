@@ -1,11 +1,18 @@
 package io.github.samaz74.approval.exception;
 
 
+import io.github.samaz74.approval.common.exception.AccessDeniedException;
+import io.github.samaz74.approval.common.exception.DuplicateResourceException;
+import io.github.samaz74.approval.common.exception.InvalidOperationException;
+import io.github.samaz74.approval.common.exception.ResourceNotFoundException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
+
+import java.util.Objects;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler  {
@@ -45,6 +52,21 @@ public class GlobalExceptionHandler  {
                 request.getDescription(false)
         );
         return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
+    }
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ExceptionFormat> handleDataIntegrityViolationException(DataIntegrityViolationException e , WebRequest request){
+        HttpStatus status;
+        ExceptionFormat error = new ExceptionFormat();
+        error.setPath(request.getDescription(false));
+        if(Objects.nonNull(e.getMostSpecificCause().getMessage()) && e.getMostSpecificCause().getMessage().contains("ORA-00001")) {
+            status = HttpStatus.CONFLICT;
+            error.setMessage("A resource with the same unique value already exists.");
+        }else {
+            status = HttpStatus.INTERNAL_SERVER_ERROR;
+            error.setMessage("An unexpected database error occurred.");
+        }
+        error.setCode(status.value());
+        return new ResponseEntity<>(error, status);
     }
 
 }

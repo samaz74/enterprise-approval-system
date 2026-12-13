@@ -7,6 +7,8 @@
     <file url="file://$PROJECT_DIR$/approval-common/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/approval-identity/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/approval-identity/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/approval-security/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/approval-security/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
   </component>

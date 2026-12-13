@@ -10,6 +10,7 @@
     <packaging>pom</packaging>
     <modules>
         <module>approval-common</module>
+        <module>approval-security</module>
         <module>approval-identity</module>
         <module>approval-app</module>
     </modules>

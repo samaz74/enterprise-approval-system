@@ -5,5 +5,5 @@
                    https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
     <include file="0.0.1/0.0.1.xml" relativeToChangelogFile="true"/>
-    <include file="db/changelog/0.0.2/13-01-changelog.xml"/>
+    <include file="db/changelog/0.0.2/0.0.2-changelog.xml"/>
 </databaseChangeLog>

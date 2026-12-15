@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DiffGenerationConfig">
-    <option name="sourceModelValue" value="approval-security:approval-security" />
+    <option name="sourceModelValue" value="approval-app:approval-app" />
     <option name="targetDbValue" value="4f86943b-334d-487e-9ef0-518e41d22ba1__APPROVAL_APP" />
   </component>
 </project>

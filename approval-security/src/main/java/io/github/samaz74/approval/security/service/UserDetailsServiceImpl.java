@@ -1,4 +1,4 @@
-package service;
+package io.github.samaz74.approval.security.service;
 
 import io.github.samaz74.approval.identity.domain.User;
 import io.github.samaz74.approval.identity.repository.UserRepository;
@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-public class UserDetailsSeviceImpl implements UserDetailsService {
+public class UserDetailsServiceImpl implements UserDetailsService {
     private final UserRepository userRepository;
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {

@@ -44,6 +44,21 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
+        <dependency>
+            <groupId>io.github.samaz74</groupId>
+            <artifactId>approval-common</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.github.samaz74</groupId>
+            <artifactId>approval-security</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.github.samaz74</groupId>
+            <artifactId>approval-identity</artifactId>
+            <version>${project.version}</version>
+        </dependency>
     </dependencies>
 
 

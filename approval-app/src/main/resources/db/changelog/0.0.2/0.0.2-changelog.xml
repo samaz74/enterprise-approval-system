@@ -5,21 +5,29 @@
         xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
                       http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-5.0.xsd"
         objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
-    <changeSet id="1797163765943-1" author="PEYMAN AZISH">
+    <changeSet id="1797336369920-1" author="azish">
         <createSequence incrementBy="1" sequenceName="seq_invalidated_token" startValue="1"/>
     </changeSet>
-    <changeSet id="1797163765943-2" author="PEYMAN AZISH">
+    <changeSet id="1797336369920-2" author="azish">
         <createTable tableName="invalidated_token">
             <column name="id" type="BIGINT">
                 <constraints nullable="false" primaryKey="true" primaryKeyName="pk_invalidated_token"/>
             </column>
-            <column name="token" type="VARCHAR(255)"/>
-            <column name="username" type="VARCHAR(255)"/>
+            <column name="token_hash" type="VARCHAR(64)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="username" type="VARCHAR(255)" >
+                <constraints nullable="false"/>
+            </column>
             <column name="expires_at" type="DATETIME">
                 <constraints nullable="false"/>
             </column>
             <column name="create_at" type="DATETIME"/>
         </createTable>
+    </changeSet>
+    <changeSet id="1797336369920-3" author="azish">
+        <addUniqueConstraint columnNames="token_hash" constraintName="uc_invalidated_token_token_hash"
+                             tableName="invalidated_token"/>
     </changeSet>
 
 </databaseChangeLog>

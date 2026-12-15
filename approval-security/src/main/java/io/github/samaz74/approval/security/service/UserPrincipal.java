@@ -1,4 +1,4 @@
-package service;
+package io.github.samaz74.approval.security.service;
 
 import io.github.samaz74.approval.identity.domain.User;
 import lombok.RequiredArgsConstructor;
@@ -9,12 +9,10 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
 import java.util.List;
-
+@RequiredArgsConstructor
 public class UserPrincipal implements UserDetails {
-    private User user;
-    public UserPrincipal(User user){
-        this.user=user;
-    }
+    private final User user;
+
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
@@ -30,4 +28,7 @@ public class UserPrincipal implements UserDetails {
     public String getUsername() {
         return user.getEmail();
     }
+
+    @Override
+    public boolean isEnabled(){ return user.isEnabled();}
 }

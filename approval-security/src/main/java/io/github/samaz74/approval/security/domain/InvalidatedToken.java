@@ -1,9 +1,9 @@
-package domain;
+package io.github.samaz74.approval.security.domain;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import lombok.AllArgsConstructor;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
@@ -20,7 +20,9 @@ public class InvalidatedToken {
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "SEQ_InvalidatedToken" )
     private Long id;
     @NotBlank
-    private String token;
+    @Size(min = 64, max = 64)
+    @Column(name = "token_hash" , unique = true, nullable = false,length = 64)
+    private String tokenHash;
     @NotBlank
     private String username;
     @NotNull
@@ -28,8 +30,8 @@ public class InvalidatedToken {
     @CreationTimestamp
     private LocalDateTime createAt;
 
-    public InvalidatedToken(String token, String username,LocalDateTime expiresAt){
-        this.token=token;
+    public InvalidatedToken(String tokenHash, String username, LocalDateTime expiresAt){
+        this.tokenHash = tokenHash;
         this.username=username;
         this.expiresAt=expiresAt;
     }

@@ -1,6 +1,7 @@
 package io.github.samaz74.approval.security.service;
 
 import io.github.samaz74.approval.identity.domain.User;
+import io.github.samaz74.approval.identity.domain.enums.Role;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;
@@ -31,4 +32,7 @@ public class UserPrincipal implements UserDetails {
 
     @Override
     public boolean isEnabled(){ return user.isEnabled();}
+
+
+    public Role getRole(){return user.getRole();}
 }

@@ -25,22 +25,11 @@ public class UserService {
     public User getUserByIdEntity(Long id){
         return userRepository.findById(id).orElseThrow(()-> new RuntimeException("Not Found"));
     }
-    public String encryptPassword(String password){
-        return passwordEncoder.encode(password);
-    }
 
     public UserResponse getUserById(Long id){
         return userRepository.findById(id).map(userMapper::toResponse).orElseThrow(()-> new RuntimeException("Not Found"));
     }
 
-    public UserResponse savedUser(CreateUserRequest userRequest){
-        if(userRepository.existsByEmailOrPersonnelCode(userRequest.getEmail(), userRequest.getPersonnelCode())) {
-            throw new DuplicateResourceException("A user with this email or personnel code already exists");
-        }
-        User user = userMapper.toEntity(userRequest,encryptPassword(userRequest.getPassword()));
-        User createUser = userRepository.save(user);
-        return userMapper.toResponse(createUser);
-    }
 
 
 

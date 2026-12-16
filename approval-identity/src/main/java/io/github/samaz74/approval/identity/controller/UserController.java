@@ -15,9 +15,5 @@ public class UserController {
 
     private final UserService userService;
 
-    @PostMapping("")
-    @ResponseStatus(HttpStatus.CREATED)
-    public UserResponse saveUser(@RequestBody @Valid CreateUserRequest request){
-        return userService.savedUser(request);
-    }
+
 }

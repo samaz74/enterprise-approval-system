@@ -1,5 +1,6 @@
 package io.github.samaz74.approval.security.jwt;
 
+import io.github.samaz74.approval.identity.domain.enums.Role;
 import io.github.samaz74.approval.security.config.JwtProperties;
 import io.github.samaz74.approval.identity.domain.User;
 import io.jsonwebtoken.Jwts;
@@ -17,6 +18,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.Date;
 import java.util.HexFormat;
+import java.util.UUID;
 
 @Component
 @RequiredArgsConstructor
@@ -32,8 +34,9 @@ public class JwtService {
     }
 
 
-    public String generateToken(User user){
-        return Jwts.builder().subject(user.getEmail()).claim("ROLE_", user.getRole()).issuedAt(new Date()).expiration(new Date(System.currentTimeMillis()+jwtProperties.getExpiration())).signWith(secretKey).compact();
+    public String generateToken(String email, Role role){
+        String id = UUID.randomUUID().toString();
+        return Jwts.builder().subject(email).claim("ROLE_",role).issuedAt(new Date()).expiration(new Date(System.currentTimeMillis()+jwtProperties.getExpiration())).signWith(secretKey).id(id).compact();
     }
 
     public String extractEmail(String token){

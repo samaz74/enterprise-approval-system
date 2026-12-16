@@ -8,10 +8,12 @@ import io.github.samaz74.approval.common.exception.ResourceNotFoundException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AuthenticationServiceException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 
+import javax.security.sasl.AuthenticationException;
 import java.util.Objects;
 
 @RestControllerAdvice
@@ -67,6 +69,26 @@ public class GlobalExceptionHandler  {
         }
         error.setCode(status.value());
         return new ResponseEntity<>(error, status);
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ExceptionFormat> handleAuthenticationException(AuthenticationException e, WebRequest request){
+        ExceptionFormat error = new ExceptionFormat(
+                "Invalid email or password",
+                HttpStatus.UNAUTHORIZED.value(),
+                request.getDescription(false)
+        );
+        return new ResponseEntity<>(error,HttpStatus.UNAUTHORIZED);
+    }
+
+    @ExceptionHandler(AuthenticationServiceException.class)
+    public ResponseEntity<ExceptionFormat> handleAuthenticationServiceException(AuthenticationServiceException e, WebRequest request){
+        ExceptionFormat error = new ExceptionFormat(
+                e.getMessage(),
+                HttpStatus.INTERNAL_SERVER_ERROR.value(),
+                request.getDescription(false)
+        );
+        return new ResponseEntity<>(error,HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
 }
